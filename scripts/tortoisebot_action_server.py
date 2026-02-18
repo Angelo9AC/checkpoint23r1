@@ -28,11 +28,9 @@ class WaypointActionClass(object):
 
         self._state = "idle"
 
-        # tolerancias
         self.dist_precision = 0.08
-        self.yaw_precision = math.pi / 30   # 6 grados
+        self.yaw_precision = math.pi / 30
 
-        # ganancias suaves
         self.Kv = 0.5
         self.Kw = 1.5
 
@@ -128,8 +126,6 @@ class WaypointActionClass(object):
             v = self.saturate(v, 0.0, self.max_lin)
             w = self.saturate(w, -self.max_ang, self.max_ang)
 
-            # regla anti-choque:
-            # si el ángulo es grande → solo gira
             if abs(alpha) > 0.35:
                 v = 0.0
 
@@ -146,7 +142,6 @@ class WaypointActionClass(object):
 
             self._rate.sleep()
 
-        # parar robot
         twist.linear.x = 0.0
         twist.angular.z = 0.0
         self._pub_cmd_vel.publish(twist)

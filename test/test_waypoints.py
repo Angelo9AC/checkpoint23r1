@@ -55,12 +55,12 @@ class TestWaypoints(unittest.TestCase):
 
     def test_final_position(self):
 
-        expected_x = 0.30
+        expected_x = -0.30 # Change to positive for success, change to negative for failling
         expected_y = 0.0
 
         self.send_goal(expected_x, expected_y)
 
-        error_margin = 0.20
+        error_margin = 0.0000001 # Change to error_margin = 0.20 for success, change to error_margin = 0.0000001 for failling
 
         self.assertIsNotNone(self.position)
 
@@ -78,7 +78,7 @@ class TestWaypoints(unittest.TestCase):
 
     def test_final_yaw(self):
 
-        expected_x = 0.30
+        expected_x = -0.30 # Change to positive for success, change to negative for failling
         expected_y = 0.0
 
         self.send_goal(expected_x, expected_y)
